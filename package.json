@@ -1,0 +1,173 @@
+{
+  "name": "token-intelligence",
+  "displayName": "Token Intelligence",
+  "description": "Stop wasting tokens. Get smart model recommendations, token counting, and cost analysis for Antigravity's AI models.",
+  "version": "1.0.0",
+  "publisher": "antigravitylabs",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "tokens",
+    "cost",
+    "claude",
+    "gemini",
+    "model",
+    "ai",
+    "antigravity"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenIntel.analyzeSelection",
+        "title": "Analyze for AI Chat",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.optimizePaste",
+        "title": "Optimize Code for AI",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.preparePrompt",
+        "title": "Prepare Prompt",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.logSession",
+        "title": "Log AI Session",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.showDashboard",
+        "title": "Show Analytics Dashboard",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.showCalculator",
+        "title": "Open Cost Calculator",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.showOnboarding",
+        "title": "Open Getting Started Guide",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.setBudget",
+        "title": "Set Budget",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.estimateContext",
+        "title": "Estimate Conversation Cost",
+        "category": "Token Intelligence"
+      },
+      {
+        "command": "tokenIntel.whichModel",
+        "title": "Which Model Should I Use?",
+        "category": "Token Intelligence"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tokenIntel.analyzeSelection",
+          "group": "tokenIntel@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "tokenIntel.optimizePaste",
+          "group": "tokenIntel@2",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tokenIntel.analyzeSelection",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "tokenIntel.logSession",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
+      },
+      {
+        "command": "tokenIntel.preparePrompt",
+        "key": "ctrl+shift+q",
+        "mac": "cmd+shift+q",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Token Intelligence",
+      "properties": {
+        "tokenIntel.dailyBudget": {
+          "type": "number",
+          "default": 5.0,
+          "description": "Daily spending budget in USD. Shows warning when approaching limit."
+        },
+        "tokenIntel.weeklyBudget": {
+          "type": "number",
+          "default": 25.0,
+          "description": "Weekly spending budget in USD."
+        },
+        "tokenIntel.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show token counter in status bar."
+        },
+        "tokenIntel.showDailyTips": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show daily tips when Antigravity starts."
+        },
+        "tokenIntel.defaultModel": {
+          "type": "string",
+          "default": "gemini-3-flash",
+          "enum": [
+            "gemini-3-flash",
+            "gemini-3.1-pro-low",
+            "gemini-3.1-pro-high",
+            "claude-sonnet-4.6",
+            "claude-opus-4.6",
+            "gpt-oss-120b"
+          ],
+          "description": "Your most commonly used model (for budget tracking)."
+        },
+        "tokenIntel.warningThreshold": {
+          "type": "number",
+          "default": 80,
+          "description": "Percentage of budget used before showing warning (0-100)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package",
+    "publish": "ovsx publish",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.19.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0",
+    "ovsx": "^0.8.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "tips": [
+    "Gemini Flash answers factual questions identically to Opus at 1/40th the cost.",
+    "Claude Thinking models generate hidden tokens billed as output. 70% of your bill may be invisible.",
+    "Every message re-sends ALL conversation history. Message 10 costs 10x more input than message 1.",
+    "Planning mode adds 35% more tokens. Use Fast for simple, clear tasks.",
+    "Select code → Ctrl+Shift+A to analyze before sending to chat.",
+    "After each chat session, press Ctrl+Shift+L to log and build your analytics.",
+    "Target split: 45% Flash, 35% Sonnet, 15% Opus. Most people are at 80% Opus.",
+    "Paste only the relevant function, not the whole file. Saves 80-90% of paste tokens.",
+    "Start new conversations when you change topics. Old context wastes money.",
+    "GPT-OSS 120B may be self-hosted — good for sensitive/proprietary code."
+  ]
+}
